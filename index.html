@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reroot prototype</title>
+<meta name="description" content="Reroot keeps fruit and vegetables fresh on Qatar’s rerouted supply chain: coffee-waste carbon in the truck, clay rooms while food waits, and AI watching every batch to the shelf.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reroot prototype">
+<meta property="og:description" content="Coffee-waste carbon in the truck, clay rooms while food waits, and AI watching every batch to the shelf.">
+<meta property="og:url" content="https://sherboxx.github.io/Nestle/">
+<meta property="og:image" content="https://sherboxx.github.io/Nestle/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 120 120'%3E%3Cellipse cx='42' cy='56' rx='28' ry='39' transform='rotate(-24 42 56)' fill='%238B5E3C'/%3E%3Cpath d='M30 24 C 50 44, 28 66, 52 90' stroke='%232A1A10' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Cpath d='M64 34 Q 90 -4 116 26 Q 88 44 64 34 Z' fill='%2322C55E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F3EC,#0A1422);--panel:light-dark(#FFFFFF,#111E31);--panel2:light-dark(#FBFAF6,#0D192A);--ink:light-dark(#0B1626,#EEF2F6);--mute:light-dark(#5B6573,#9AA9BA);--line:light-dark(#E3DED2,#22324A);--leaf:light-dark(#3D6B12,#A3E635);--amber:light-dark(#A15C07,#F5B041);--amberbg:light-dark(#FEF3C7,#3A2A0B);--red:light-dark(#B91C1C,#F87171);--redbg:light-dark(#FEE2E2,#3B1414);--okbg:light-dark(#E8F6D3,#1D3311);--coffee:light-dark(#6F4E37,#C9A27E);--teal:light-dark(#0F766E,#2DD4BF);--clay:light-dark(#B4501E,#F08A4B);--claybg:light-dark(#FBE9DD,#3A1F10);--lime:#A3E635;--navy:#0B1626}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+.rail{background:var(--navy);color:#E8EEF5;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px Poppins,sans-serif;padding:4px 8px 18px;color:#F4F1EA}
+.brand span{color:var(--lime)}
+.nav a,.tabs a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:#C3CFDC;text-decoration:none;font-weight:600;min-height:44px}
+.nav a:hover{background:#13263F}
+.nav a[aria-current=page]{background:#18304D;color:#fff}
+.nav a[aria-current=page] svg,.tabs a[aria-current=page] svg{color:var(--lime)}
+.nav svg,.tabs svg{width:20px;height:20px;flex:none}
+.who{font-size:13px;color:#8FA0B4;padding:0 12px;margin:10px 0 0}
+.railfoot{margin-top:auto;font-size:13px;line-height:1.45;color:#8FA0B4;padding:10px}
+main{padding:22px clamp(16px,3vw,36px) 36px;max-width:1260px;width:100%}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top h1{font-size:clamp(28px,3vw,36px);line-height:1.08}
+.top p{margin:4px 0 0;color:var(--mute);max-width:68ch}
+.pick{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mute)}
+.pick select{width:auto;min-width:230px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--leaf)}.watch{background:var(--amberbg);color:var(--amber)}.act{background:var(--redbg);color:var(--red)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.mt{margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:17px;margin:0 0 12px;font-weight:600}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hd h2{margin:0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi b{display:block;font:700 clamp(20px,2.2vw,26px)/1.15 Poppins,sans-serif;white-space:nowrap}
+.kpi small{color:var(--mute);font-size:13px}
+.field{margin-bottom:14px}
+.field label,.lbl{display:block;font-weight:600;font-size:13.5px;margin:0 0 6px;color:var(--mute)}
+select,input[type=number]{width:100%;font:16px Inter,sans-serif;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{font:600 14px Inter,sans-serif;border:0;border-radius:9px;padding:8px;min-height:40px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.btn{font:600 15px Inter,sans-serif;border:0;border-radius:12px;padding:11px 16px;min-height:44px;cursor:pointer;background:var(--lime);color:#0B1626;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(.95)}
+.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #2DD4BF;outline-offset:2px}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:#3D6B12}
+.lanes{display:grid;gap:2px}
+.lane{display:grid;grid-template-columns:minmax(0,7.6em) minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:1.5px solid transparent;border-radius:10px;padding:5px 8px;min-height:36px;cursor:pointer;color:var(--ink);font:500 14px Inter,sans-serif}
+.lane:hover{background:var(--panel2)}
+.lane[aria-pressed=true]{background:var(--panel2);border-color:var(--ink);font-weight:700}
+.lane b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13.5px}
+.db{position:relative;height:14px}
+.db::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+.db s{position:absolute;top:5px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--red) 40%,transparent)}
+.db i{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;margin-left:-5px}
+.db .n{background:var(--mute)}.db .c{background:var(--red)}
+.result{display:flex;flex-direction:column}
+.dose{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.dose b{font:800 clamp(44px,6vw,64px)/1 Poppins,sans-serif;color:var(--leaf)}
+.dose span{font:600 19px Poppins,sans-serif}
+.strip{display:flex;align-items:flex-start;margin:16px 0 6px}
+.stop{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:74px;text-align:center;font-size:13px;line-height:1.25}
+.stop i{width:14px;height:14px;border-radius:50%;background:var(--panel);border:3px solid var(--ink);flex:none}
+.stop.end i{background:#8A1538;border-color:#8A1538}
+.leg{flex:1 1 16px;height:4px;margin-top:5px;border-radius:2px;background:var(--ink)}
+.leg.road{background:repeating-linear-gradient(90deg,var(--amber) 0 7px,transparent 7px 12px)}
+.rows{display:grid;gap:8px;margin-top:10px}
+.r{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.r span{color:var(--mute)}.r b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.roi{margin-top:12px;border-radius:14px;padding:12px 16px;background:var(--okbg);color:var(--ink)}
+.roi b{font:700 22px Poppins,sans-serif;color:var(--leaf)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.sm{min-height:150px}
+.grow{flex:1 1 auto;min-height:190px;margin-top:12px}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.map text{stroke:var(--panel2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:6px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ships{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.ship{display:grid;gap:5px;text-align:left;width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.ship:hover{border-color:var(--mute)}
+.ship[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--lime)}
+.ship .t1{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ship small{color:var(--mute);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
+.mon{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.side{display:grid;gap:12px;align-content:start}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:10px}
+.ctl .field{flex:1 1 280px;margin:0}
+input[type=range]{width:100%;accent-color:#3D6B12;min-height:32px}
+.alert{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;padding:12px 14px;margin-top:12px}
+.alert.act{background:var(--redbg)}.alert.watch{background:var(--amberbg)}.alert.ok{background:var(--okbg)}
+.alert p{margin:0;font-weight:600;color:var(--ink)}
+.buyer{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.buyer.off{opacity:.55}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}
+.ico svg{width:22px;height:22px}
+.buyer h3{font-size:15px;font-weight:600}
+.buyer small{color:var(--mute);display:block;font-size:13px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font:700 18px Inter,sans-serif;cursor:pointer}
+.step button:disabled{cursor:not-allowed}
+.step output{min-width:58px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alloc{display:flex;height:30px;border-radius:10px;overflow:hidden;background:var(--line);margin:4px 0 6px}
+.alloc i{display:block;height:100%}
+.cafe{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.cafe input{width:20px;height:20px;accent-color:#3D6B12}
+.cafe .kg{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.order{margin:10px 0 0;padding-left:22px;columns:2;column-gap:24px}
+.flow{display:grid;gap:12px}
+.fl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:12px;align-items:center}
+.fl .bar{height:22px;border-radius:7px}
+.fl .bar i{background:var(--coffee)}
+.fl b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel2)}
+.st b{display:block;font-size:14px}.st small{color:var(--mute);font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3D9A1E;margin-right:6px}
+.dot.run{background:#14B8A6}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sum{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+.foot{font-size:13px;color:var(--mute);margin-top:22px;max-width:110ch}
+.clayroi{background:var(--claybg)}.clayroi b{color:var(--clay)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px}
+.room{display:grid;gap:6px;text-align:left;width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;cursor:pointer;color:var(--ink);font:inherit}
+.room:hover{border-color:var(--mute)}.room[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--clay)}
+.room .t1{display:flex;justify-content:space-between;gap:8px;font-weight:700}.room small{color:var(--mute);font-size:13px}
+.room .bar i{background:var(--clay)}.room .bar i.held{background:repeating-linear-gradient(90deg,var(--clay) 0 6px,transparent 6px 10px);opacity:.55}
+.tag{font-size:12.5px;font-weight:600;border-radius:8px;padding:2px 7px;background:var(--panel2);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.log time{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}.log li.new time{color:var(--red);font-weight:700}
+td.cl{color:var(--clay);font-weight:700}td.wrap{white-space:normal;min-width:12em}
+.tabs{display:none}
+@media(max-width:1060px){.g2,.mon{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.rail{position:static;height:auto;flex-direction:row;align-items:center;padding:10px 16px}.rail .nav,.railfoot,.who{display:none}.brand{padding:0}.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;background:var(--navy);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}.tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;justify-content:center}.tabs a[aria-current=page]{color:#fff}main{padding-bottom:96px}.toast{bottom:84px}.sum{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;position:sticky;top:0;z-index:4;background:var(--navy);color:#fff;border-radius:0 0 14px 14px;padding:10px 14px;margin:0 0 14px;font-weight:600}.sum b{font:700 20px Poppins,sans-serif;color:var(--lime)}}
+@media(max-width:600px){.log li{grid-template-columns:minmax(0,1fr);gap:2px}.two{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr) auto}.fl .bar{grid-column:1/-1;grid-row:2}.line{grid-template-columns:repeat(2,minmax(0,1fr))}.buyer{grid-template-columns:40px minmax(0,1fr)}.buyer .step{grid-column:2}.lane{min-height:44px;grid-template-columns:minmax(0,6.8em) minmax(0,1fr) auto}.strip{flex-direction:column;align-items:stretch;margin:12px 0 4px}.stop{flex-direction:row;width:auto;text-align:left;gap:10px}.leg{flex:none;width:4px;height:16px;margin:2px 0 2px 5px}.leg.road{background:repeating-linear-gradient(180deg,var(--amber) 0 5px,transparent 5px 9px)}.kpi{padding:10px 12px}.order{columns:1}.pick select{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail">
+<div class="brand"><svg width="34" height="30" viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="42" cy="56" rx="28" ry="39" transform="rotate(-24 42 56)" fill="#8B5E3C"/><path d="M30 24 C 50 44, 28 66, 52 90" stroke="#2A1A10" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M64 34 Q 90 -4 116 26 Q 88 44 64 34 Z" fill="#22C55E"/></svg><div><span>Re</span>root</div></div>
+<nav class="nav" aria-label="Views" id="nav"></nav>
+<p class="who">Demo workspace</p>
+<p class="railfoot">Prototype for NextGen Founders 2026, Track 01. All data is sample data.</p>
+</aside>
+<main>
+<div class="top"><div><h1 id="title">Plan a shipment</h1><p id="sub"></p></div><div id="topx"></div></div>
+<div id="view"></div>
+<p class="foot">Prototype with sample data. Transit days, routes and freight come from our Trade Atlas route model (Dec 2026 conditions); kit cost, price and plant figures from the Reroot business model. Clay-room temperatures follow the evaporative model in our appendix (room = air − 0.55 × (air − wet-bulb), calibrated to MIT D-Lab’s clay pot data from Mali). Shelf-life profiles, the dose rule, the loss curves and all businesses shown are illustrative, to be calibrated in Round 2.</p>
+</main>
+<nav class="tabs" aria-label="Views" id="tabs"></nav>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $ = (q, el = document) => el.querySelector(q);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const KIT = { price: 45, qar: 3.64, kg: 2, perT: 18, groundsKg: 27.2, savesT: 1.08 };
+const money = v => 'QAR ' + fmt(v * KIT.qar); // the model works in USD; every amount is shown in Qatari riyals
+const NODE = { MUN: 'Mundra', NSA: 'Nhava Sheva', KHI: 'Karachi', CMB: 'Colombo', MBA: 'Mombasa', DUR: 'Durban', MNL: 'Manila', SIN: 'Singapore', GEM: 'Gemlik', CAS: 'Casablanca', RTM: 'Rotterdam', HORM: 'Hormuz', HMD: 'Hamad Port', SOH: 'Sohar', SLL: 'Salalah', IBR: 'Ibri', HOF: 'Hofuf', SALWA: 'Salwa border', JED: 'Jeddah', SUEZ: 'Suez', BAB: 'Bab el-Mandeb', MAL: 'Malacca', GIB: 'Gibraltar' };
+const ROAD = new Set(['IBR', 'HOF', 'SALWA']);
+// [origin, country, days open, days today, freight open (USD), freight today (USD), route open, route today] from the Trade Atlas route model
+const LANES = [
+  ['MUN', 'India', 7.6, 20.5, 696, 10947, 'MUN>HORM>HMD', 'MUN>SOH>IBR>HOF>SALWA'],
+  ['NSA', 'India', 8.6, 17.4, 756, 11981, 'NSA>HORM>HMD', 'NSA>SLL>IBR>HOF>SALWA'],
+  ['KHI', 'Pakistan', 7.0, 19.8, 656, 10863, 'KHI>HORM>HMD', 'KHI>SOH>IBR>HOF>SALWA'],
+  ['CMB', 'Sri Lanka', 10.6, 18.8, 898, 12200, 'CMB>HORM>HMD', 'CMB>SLL>IBR>HOF>SALWA'],
+  ['MBA', 'Kenya', 13.1, 20.4, 1039, 12400, 'MBA>HORM>HMD', 'MBA>SLL>IBR>HOF>SALWA'],
+  ['DUR', 'South Africa', 17.8, 25.1, 1329, 13004, 'DUR>HORM>HMD', 'DUR>SLL>IBR>HOF>SALWA'],
+  ['SIN', 'Singapore', 15.6, 23.8, 1207, 12843, 'SIN>MAL>HORM>HMD', 'SIN>MAL>SLL>IBR>HOF>SALWA'],
+  ['MNL', 'Philippines', 22.6, 30.8, 1667, 13607, 'MNL>SIN>MAL>HORM>HMD', 'MNL>SIN>MAL>SLL>IBR>HOF>SALWA'],
+  ['GEM', 'Türkiye', 17.1, 18.5, 1343, 10976, 'GEM>SUEZ>BAB>HORM>HMD', 'GEM>SUEZ>JED>HOF>SALWA'],
+  ['CAS', 'Morocco', 22.0, 23.4, 1647, 11611, 'CAS>GIB>SUEZ>BAB>HORM>HMD', 'CAS>GIB>SUEZ>JED>HOF>SALWA'],
+  ['RTM', 'Netherlands', 25.1, 26.5, 1841, 12015, 'RTM>GIB>SUEZ>BAB>HORM>HMD', 'RTM>GIB>SUEZ>JED>HOF>SALWA']
+].map(a => ({ id: a[0], ctry: a[1], nd: a[2], cd: a[3], nu: a[4], cu: a[5], nv: a[6], cv: a[7] })).sort((a, b) => a.nd - b.nd);
+const lane = id => LANES.find(l => l.id === id) || LANES[0];
+// budget = days of storage life at 13 °C with low ethylene (illustrative profiles)
+const PRODUCE = [
+  { id: 'banana', name: 'Bananas (green)', short: 'Bananas', budget: 25 },
+  { id: 'tomato', name: 'Tomatoes (mature green)', short: 'Tomatoes', budget: 28 },
+  { id: 'mango', name: 'Mangoes', short: 'Mangoes', budget: 26 },
+  { id: 'papaya', name: 'Papaya', short: 'Papaya', budget: 21 },
+  { id: 'mixed', name: 'Mixed fruit & veg', short: 'Mixed produce', budget: 24 }
+];
+const prod = id => PRODUCE.find(p => p.id === id) || PRODUCE[0];
+const ICON = {
+  plan: '<path d="M4 18c3 0 3-6 8-6s5-6 8-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="18" r="2.4" fill="currentColor"/><circle cx="20" cy="6" r="2.4" fill="currentColor"/>',
+  monitor: '<rect x="3" y="5" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 14l3-4 3 2 3-5 3 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  rescue: '<path d="M4 12h9M10 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="6" r="2.5" fill="currentColor"/><circle cx="18.5" cy="18" r="2.5" fill="currentColor"/><circle cx="19" cy="12" r="2.5" fill="currentColor"/>',
+  cafes: '<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  store: '<path d="M8 3h8M9 3v2.2C6 6.8 4 9.2 4 13a8 8 0 0 0 16 0c0-3.8-2-6.2-5-7.8V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 13.5c1.5-1 3-1 4.5 0s3 1 4.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  plant: '<path d="M3 20V10l5 3V10l5 3V6h4v14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 6V3h3v17" fill="none" stroke="currentColor" stroke-width="2"/>'
+};
+const VIEWS = [
+  ['plan', 'Plan', 'Plan a shipment', 'Pick the produce and the origin. The planner reads today’s route, sets the carbon dose for the truck and books a clay room for any wait in Doha.'],
+  ['monitor', 'Monitor', 'Containers in transit', 'Live ethylene, temperature and humidity from each container’s logger, and the AI’s forecast of shelf life left on arrival.'],
+  ['store', 'Store', 'Clay rooms', 'When food has to wait, it waits here: the clay pot, rebuilt as a 10-pallet room inside a partner warehouse. The AI books the space, runs the fans and water, and watches every batch.'],
+  ['rescue', 'Rescue', 'Rescue a batch', 'Batches near their limit go to buyers who can use them in time. The AI proposes a plan; you can change it before sending offers.'],
+  ['cafes', 'Cafés', 'Café pickups', 'Partner cafés fill bins with used grounds; the planner orders today’s collection round from the plant.'],
+  ['plant', 'Plant', 'Plant today', 'Used grounds become activated carbon, then KMnO₄-loaded sachets and kits. A sample day in year 1.']
+];
+const BIN = 25; // kg of wet grounds per café bin (40-litre)
+const S = {
+  plan: { lane: 'MUN', prod: 'banana', load: 18, closed: true, price: 1.2, wait: 2, clay: true },
+  ships: [
+    { id: 'B-14', prod: 'banana', lane: 'MUN', load: 18, day: 14, kit: true, fault: false, wait: 2, clay: true },
+    { id: 'B-09', prod: 'tomato', lane: 'NSA', load: 12, day: 6, kit: true, fault: false, wait: 0, clay: false },
+    { id: 'B-17', prod: 'mango', lane: 'KHI', load: 9, day: 3, kit: true, fault: false, wait: 0, clay: false }
+  ],
+  sel: 'B-14', rescue: 'B-14', alloc: null, sent: false, nextId: 21, room: 'CR-1', cut: false,
+  // clay rooms at one partner warehouse; left = days of shelf life left at normal room conditions (sample data)
+  rooms: [
+    { id: 'CR-1', off: .1, rh: 94, hold: null, batches: [{ b: 'B-03', prod: 'tomato', n: 4, inH: 30, left: 2.6, next: 'Al Sadd supermarket, tomorrow 06:00' }, { b: 'B-05', prod: 'banana', n: 5, inH: 12, left: 6.1, next: 'Shelves in 2 days, first expired first out' }] },
+    { id: 'CR-2', off: -.1, rh: 93, hold: null, batches: [{ b: 'B-07', prod: 'mango', n: 6, inH: 40, left: 2.1, next: 'Matched: juice processor, today 16:00' }] },
+    { id: 'CR-3', off: 0, rh: 95, hold: 'B-14', batches: [] },
+    { id: 'CR-4', off: .2, rh: 94, hold: 'B-14', batches: [] },
+    { id: 'CR-5', off: 0, rh: 93, hold: null, batches: [{ b: 'B-02', prod: 'papaya', n: 3, inH: 20, left: 3.8, next: 'Three shops, tomorrow' }, { b: 'B-08', prod: 'mixed', n: 5, inH: 6, left: 5.0, next: 'Shelves in 2 days' }] },
+    { id: 'CR-6', off: -.2, rh: 92, hold: null, batches: [{ b: 'B-10', prod: 'tomato', n: 7, inH: 18, left: 4.4, next: 'Supermarket chain, in 2 days' }] },
+    { id: 'CR-7', off: .1, rh: 94, hold: null, batches: [] },
+    { id: 'CR-8', off: -.1, rh: 93, hold: null, batches: [] }
+  ],
+  cafes: [
+    ['West Bay', 25.325, 51.530, 78], ['Al Sadd', 25.282, 51.488, 64], ['The Pearl', 25.372, 51.552, 91], ['Msheireb', 25.287, 51.526, 55],
+    ['Lusail', 25.425, 51.508, 72], ['Al Waab', 25.258, 51.452, 40], ['Al Rayyan', 25.296, 51.418, 83], ['Old Airport', 25.252, 51.556, 61],
+    ['Al Wakra', 25.170, 51.600, 35], ['Dafna', 25.338, 51.512, 47], ['Souq Waqif', 25.292, 51.540, 88], ['Katara', 25.360, 51.525, 66]
+  ].map((c, i) => ({ id: i, name: 'Partner café ' + String(i + 1).padStart(2, '0'), area: c[0], lat: c[1], lon: c[2], fill: c[3], pick: c[3] >= 60 }))
+};
+const PLANT = { lat: 25.195, lon: 51.430 };
+const OBS = new Map();
+function observe(key, el, fn) { const old = OBS.get(key); if (old) old.disconnect(); const o = new ResizeObserver(fn); o.observe(el); OBS.set(key, o); }
+
+/* ---------- models ---------- */
+const lossNoKit = d => Math.min(.30, .15 * Math.pow(d / 20.5, 1.5)); // share of the load lost, calibrated to 15% at 20.5 days
+function planCalc(p) {
+  const L = lane(p.lane), days = p.closed ? L.cd : L.nd;
+  const fT = days <= 21 ? 1 : days <= 28 ? 1.5 : 2;
+  const kits = Math.max(1, Math.ceil(p.load / KIT.perT * fT - 1e-9));
+  const lw = lossNoKit(days), lwith = lw * .6, value = p.load * 1000 * p.price, saved = (lw - lwith) * value, cost = kits * KIT.price;
+  const pallets = Math.ceil(p.load / PALLET_T - 1e-9), rooms = Math.ceil(pallets / ROOM_CAP), after = value * (1 - lwith), wOpen = Math.min(.5, WAIT.open * p.wait), wClay = Math.min(.5, WAIT.clay * p.wait), keptWait = p.clay ? after * (wOpen - wClay) : 0;
+  return { L, days, kits, lw, lwith, value, saved, cost, roi: saved / cost, risk: days >= 18 ? 'High' : days >= 11 ? 'Medium' : 'Low', freight: p.closed ? L.cu : L.nu, route: p.closed ? L.cv : L.nv, pallets, rooms, wOpen, wClay, keptWait };
+}
+function simulate(sh, kit) {
+  const P = prod(sh.prod), D = lane(sh.lane).cd, dt = .25, out = [];
+  let used = 0;
+  for (let t = 0; t <= D + 1e-9; t += dt) {
+    const E = kit ? Math.min(1.2, .3 + .035 * t) : Math.min(12, .4 + .5 * t);
+    const T = sh.fault && t >= 9 && t < 11 ? 20 : 13.2 + .3 * Math.sin(t * 2.1);
+    const rate = Math.pow(2, (T - 13) / 10) * (1 + .12 * E);
+    used += rate * dt;
+    out.push({ t, E, T, rh: 90 + 2 * Math.sin(t * 1.3), left: Math.max(0, (P.budget - used) / rate), gone: used >= P.budget });
+  }
+  return out;
+}
+const at = (arr, t) => arr[clamp(Math.round(t / .25), 0, arr.length - 1)];
+/* clay rooms: room = air − 0.55 × (air − wet-bulb), as in the business appendix (calibrated to MIT D-Lab's Mali data) */
+const PALLET_T = .9, ROOM_CAP = 10, ROOM_EFF = .55, WAIT = { open: .02, clay: .01 }, CUT_H = 10, TANK = 200, WATER_DAY = 40;
+const wetBulb = (t, rh) => t * Math.atan(.151977 * Math.sqrt(rh + 8.313659)) + Math.atan(t + rh) - Math.atan(rh - 1.676331) + .00391838 * Math.pow(rh, 1.5) * Math.atan(.023101 * rh) - 4.686035;
+const roomT = (t, rh) => t - ROOM_EFF * (t - wetBulb(t, rh));
+const ripen = (T, E) => Math.pow(2, (T - 13) / 10) * (1 + .12 * E);
+function air(h, cut) { const d = Math.sin((h + 6) / 24 * 2 * Math.PI); let t = 24 + .4 * d, rh = 50 - 2 * d; if (cut && h >= -CUT_H) { const k = 1 - Math.exp(-(h + CUT_H) / 4); t += (33 - t) * k; rh += (45 - rh) * k; } return { t, rh }; }
+const roomsFor = id => S.rooms.filter(r => r.hold === id).map(r => r.id);
+function batchLeft(bt, r, cut) { const ref = ripen(roomT(24, 50) + r.off, .3) * bt.left, a = air(0, cut); return { clay: ref / ripen(roomT(a.t, a.rh) + r.off, .3), open: ref / ripen(a.t, 3) }; }
+const status = left => left <= 0 ? ['act', 'Spoils before arrival'] : left < 3 ? ['act', 'Act now'] : left < 5 ? ['watch', 'Watch'] : ['ok', 'On track'];
+function shipInfo(sh) { const a = simulate(sh, sh.kit), arr = a[a.length - 1].left, L = lane(sh.lane); return { a, arr, D: L.cd, L, st: status(arr) }; }
+const BUYERS = [
+  { id: 'hotel', type: 'Hotel group', area: 'West Bay', km: 9, cap: .25, within: 1, offer: .9, col: '#2DD4BF', ico: '<path d="M4 20V6h10v14M14 10h6v10M7 9h2M7 13h2M10 9h1M10 13h1M2 20h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+  { id: 'super', type: 'Supermarket', area: 'Al Sadd', km: 6, cap: .5, within: 2, offer: .8, col: '#A3E635', ico: '<path d="M3 4h3l2 11h10l2-7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/>' },
+  { id: 'juice', type: 'Juice processor', area: 'Industrial Area', km: 18, cap: .6, within: 0, offer: .45, col: '#F59E0B', ico: '<path d="M7 3h10l-1 18H8zM7 8h10M12 3V1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+  { id: 'discount', type: 'Discount market', area: 'Al Rayyan', km: 14, cap: .5, within: 4, offer: .6, col: '#8B5CF6', ico: '<path d="M4 10V20h16V10M2 10l3-6h14l3 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="2"/>' },
+  { id: 'bank', type: 'Food bank partner', area: 'Doha', km: 11, cap: .4, within: 1, offer: 0, col: '#94A3B8', ico: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' }
+];
+function atRisk(sh) { const i = shipInfo(sh); return Math.round(sh.load * (i.arr < 3 ? .09 : i.arr < 5 ? .05 : .02) * 100) / 100; }
+function aiPlan(sh) {
+  const left = shipInfo(sh).arr, need = atRisk(sh), a = {};
+  let rest = need;
+  BUYERS.filter(b => b.within <= left && b.offer > 0).sort((x, y) => y.offer - x.offer || x.km - y.km).forEach(b => { const q = Math.min(b.cap, rest); a[b.id] = Math.round(q * 100) / 100; rest -= q; });
+  const bank = BUYERS.find(b => b.id === 'bank');
+  if (rest > .001 && bank.within <= left) a.bank = Math.round(Math.min(bank.cap, rest) * 100) / 100;
+  BUYERS.forEach(b => { if (!(b.id in a)) a[b.id] = 0; });
+  return a;
+}
+function hav(a, b) { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function route() {
+  const left = S.cafes.filter(c => c.pick), order = []; let cur = PLANT, km = 0;
+  while (left.length) { let bi = 0; left.forEach((c, i) => { if (hav(cur, c) < hav(cur, left[bi])) bi = i; }); km += hav(cur, left[bi]) * 1.3; cur = left.splice(bi, 1)[0]; order.push(cur); }
+  if (order.length) km += hav(cur, PLANT) * 1.3;
+  return { order, km, min: km / 28 * 60 + order.length * 6, kg: order.reduce((s, c) => s + c.fill / 100 * BIN, 0) };
+}
+
+/* ---------- one line-chart drawer for every chart ---------- */
+function lineChart(key, el, o) {
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+    const m = Object.assign({ l: 40, r: 16, t: 24, b: 26 }, o.m || {}), x0 = o.x0 || 0;
+    const X = v => m.l + (W - m.l - m.r) * (v - x0) / (o.x1 - x0), Y = v => H - m.b - (H - m.t - m.b) * (clamp(v, o.y0, o.y1) - o.y0) / (o.y1 - o.y0);
+    const P = p => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1), path = pts => pts.map((p, i) => (i ? 'L' : 'M') + P(p)).join('');
+    let g = '';
+    (o.yt || []).forEach(v => { g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}${o.yu || ''}</text>`; });
+    (o.xt || []).filter((v, i) => W >= 520 || i % 2 === 0).forEach(v => { g += `<text x="${X(v)}" y="${H - 7}" text-anchor="middle">${o.xf ? o.xf(v) : v}</text>`; });
+    (o.bands || []).forEach(b => { if (b.hi.length > 1) g += `<path d="M${b.hi.map(P).join('L')}L${b.lo.slice().reverse().map(P).join('L')}Z" fill="${b.color}" opacity=".15"/>`; });
+    (o.hl || []).forEach(h => { const mg = h.at === 'margin'; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.color}" stroke-dasharray="5 5"/>` + (h.label ? `<text x="${mg ? W - m.r + 6 : m.l + 6}" y="${mg ? Y(h.y) + 4 : Y(h.y) - 6}" style="fill:${h.color}">${h.label}</text>` : ''); });
+    (o.vl || []).forEach(v => { const right = X(v.x) > W - 170; g += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${H - m.b}" stroke="${v.color || 'var(--ink)'}" stroke-opacity=".4" ${v.dash ? 'stroke-dasharray="4 4"' : ''}/>` + (v.label ? `<text x="${X(v.x) + (right ? -6 : 6)}" y="${m.t + 13 + (v.row || 0) * 18}" text-anchor="${right ? 'end' : 'start'}" style="fill:${v.tc || 'var(--ink)'};font-weight:600">${v.label}</text>` : ''); });
+    (o.s || []).forEach(s => { if (s.pts.length < 2) return; const last = s.pts[s.pts.length - 1]; g += `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2.5}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>` + (s.label ? `<text x="${X(last[0]) + 6}" y="${Y(last[1]) + 4}" style="fill:${s.color};font-weight:600">${s.label}</text>` : ''); });
+    (o.dots || []).forEach(d => { g += `<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="${d.r || 5.5}" fill="${d.color}" stroke="var(--panel)" stroke-width="2"/>`; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || o.title || '')}"><text x="${m.l}" y="${m.t - 9}" style="fill:var(--ink);font-weight:600">${o.title || ''}</text>${g}</svg>`;
+  };
+  observe(key, el, draw);
+}
+
+/* ---------- shell ---------- */
+const V = $('#view');
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
+function viewId() { const h = location.hash.slice(1); return VIEWS.some(v => v[0] === h) ? h : 'plan'; }
+function render() {
+  OBS.forEach(o => o.disconnect()); OBS.clear();
+  const act = document.activeElement && document.activeElement.id;
+  const id = viewId(), v = VIEWS.find(x => x[0] === id);
+  $('#title').textContent = v[2]; $('#sub').textContent = v[3]; $('#topx').innerHTML = '';
+  const links = VIEWS.map(x => `<a href="#${x[0]}" ${x[0] === id ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[x[0]]}</svg>${x[1]}</a>`).join('');
+  $('#nav').innerHTML = links; $('#tabs').innerHTML = links;
+  ({ plan: vPlan, monitor: vMonitor, store: vStore, rescue: vRescue, cafes: vCafes, plant: vPlant })[id]();
+  if (act) { const e = document.getElementById(act); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
+}
+
+/* ---------- Plan ---------- */
+function vPlan() {
+  const p = S.plan, pct = d => (d / 32 * 100).toFixed(1);
+  const lanes = LANES.map(l => `<button type="button" class="lane" id="lane-${l.id}" data-l="${l.id}" aria-pressed="${l.id === p.lane}" aria-label="${esc(NODE[l.id])}, ${esc(l.ctry)}: ${l.nd.toFixed(1)} days before the closure, ${l.cd.toFixed(1)} today"><span>${esc(NODE[l.id])}</span><span class="db" aria-hidden="true"><s style="left:${pct(l.nd)}%;width:${pct(l.cd - l.nd)}%"></s><i class="n" style="left:${pct(l.nd)}%"></i><i class="c" style="left:${pct(l.cd)}%"></i></span><b>${l.nd.toFixed(1)} → ${l.cd.toFixed(1)} d</b></button>`).join('');
+  V.innerHTML = `<div class="sum" id="sum"></div><div class="grid g2">
+  <form class="panel" id="pf" novalidate><h2>Shipment</h2>
+    <div class="field"><label for="pp">Produce</label><select id="pp">${PRODUCE.map(x => `<option value="${x.id}" ${x.id === p.prod ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+    <div class="two"><div class="field"><label for="pt">Load (tonnes)</label><input id="pt" type="number" inputmode="decimal" min="1" max="60" step="1" value="${p.load}"></div>
+    <div class="field"><label for="pv">Landed value (QAR/kg)</label><input id="pv" type="number" inputmode="decimal" min="0.5" max="36" step="0.01" value="${(p.price * KIT.qar).toFixed(2)}"></div></div>
+    <div class="two"><div class="field"><label for="pw">Wait in Doha before the shelf (days)</label><input id="pw" type="number" inputmode="decimal" min="0" max="7" step="0.5" value="${p.wait}"></div>
+    <div class="field"><span class="lbl">Where it waits</span><label class="switch"><input type="checkbox" id="pc" ${p.clay ? 'checked' : ''}>In a Reroot clay room</label></div></div>
+    <div class="field"><span class="lbl" id="hz">Strait of Hormuz</span><div class="seg" role="group" aria-labelledby="hz"><button type="button" id="hz-1" data-h="1" aria-pressed="${p.closed}">Closed (today)</button><button type="button" id="hz-0" data-h="0" aria-pressed="${!p.closed}">Open (as before)</button></div></div>
+    <span class="lbl" id="op">Origin port · days to Doha</span>
+    <div class="lanes" role="group" aria-labelledby="op">${lanes}</div>
+    <div class="legend"><span><i style="background:var(--mute);border-radius:50%"></i>Before the closure</span><span><i style="background:var(--red);border-radius:50%"></i>Today</span></div>
+  </form>
+  <section class="panel result" id="res" aria-live="polite"></section></div>`;
+  $('#pf').addEventListener('submit', e => e.preventDefault());
+  $('#pp').addEventListener('change', e => { p.prod = e.target.value; planResult(); });
+  $('#pt').addEventListener('input', e => { const v = +e.target.value; if (v >= 1 && v <= 60) { p.load = v; planResult(); } });
+  $('#pv').addEventListener('input', e => { const v = +e.target.value; if (v >= .5 && v <= 36) { p.price = v / KIT.qar; planResult(); } });
+  $('#pw').addEventListener('input', e => { const v = +e.target.value; if (e.target.value !== '' && v >= 0 && v <= 7) { p.wait = v; planResult(); } });
+  $('#pc').addEventListener('change', e => { p.clay = e.target.checked; planResult(); });
+  V.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => { p.closed = b.dataset.h === '1'; V.querySelectorAll('[data-h]').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.h === '1') === p.closed))); planResult(); }));
+  V.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { p.lane = b.dataset.l; V.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.l === p.lane))); planResult(); }));
+  planResult();
+}
+function planResult() {
+  const p = S.plan, c = planCalc(p), L = c.L, stops = c.route.split('>'), many = c.kits > 1 ? 's' : '';
+  const chipc = c.risk === 'High' ? 'act' : c.risk === 'Medium' ? 'watch' : 'ok';
+  const strip = `<div class="stop"><i></i>${esc(NODE[stops[0]])}</div>` + stops.slice(1).map(s => `<div class="leg ${ROAD.has(s) ? 'road' : ''}"></div><div class="stop"><i></i>${esc(NODE[s])}</div>`).join('') + '<div class="leg road"></div><div class="stop end"><i></i>Doha</div>';
+  $('#sum').innerHTML = `<b>${c.kits} kit${many}</b><span>${money(c.cost)} saves ${money(c.saved)} of produce (${c.roi.toFixed(1)}×)</span>`;
+  $('#res').innerHTML = `<div class="hd"><h2>Recommended dose</h2><span class="chip ${chipc}">Ripening risk: ${c.risk}</span></div>
+    <div class="dose"><b>${c.kits} kit${many}</b><span>${c.kits * KIT.kg} kg of coffee-carbon sachets for ${fmt(p.load)} t of ${esc(prod(p.prod).short.toLowerCase())}</span></div>
+    <div class="strip" aria-label="Route">${strip}</div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>Sea</span><span><i style="background:var(--amber)"></i>Truck</span></div>
+    <div class="rows">
+      <div class="r"><span>Transit, ${esc(NODE[L.id])} → Doha</span><b>${c.days.toFixed(1)} days${p.closed ? ` (+${(L.cd - L.nd).toFixed(1)})` : ''}</b></div>
+      <div class="r"><span>Freight + insurance, 40-ft reefer</span><b>${money(c.freight)}${p.closed ? ` (was ${money(L.nu)})` : ''}</b></div>
+      <div class="r"><span>Expected loss, no kit → with kit</span><b>${(c.lw * 100).toFixed(1)}% → ${(c.lwith * 100).toFixed(1)}%</b></div>
+      <div class="r"><span>Kit cost</span><b>${money(c.cost)}</b></div>
+      <div class="r"><span>${p.wait > 0 ? `Wait in Doha, ${fmt(p.wait, p.wait % 1 ? 1 : 0)} day${p.wait === 1 ? '' : 's'}${p.clay ? `, in ${c.rooms} clay room${c.rooms > 1 ? 's' : ''} (${c.pallets} pallets)` : ', open warehouse'}` : 'Wait in Doha'}</span><b>${p.wait > 0 ? (p.clay ? `loss ${(c.wClay * 100).toFixed(1)}% (open: ${(c.wOpen * 100).toFixed(1)}%)` : `loss ${(c.wOpen * 100).toFixed(1)}%`) : 'none: straight to the shelf'}</b></div>
+    </div>
+    <div class="roi"><b>${money(c.saved)}</b> of produce saved on a ${money(c.value)} load: <b>${c.roi.toFixed(1)}×</b> the kit price</div>
+    ${c.keptWait > 0 ? `<div class="roi clayroi"><b>${money(c.keptWait)}</b> more kept by the clay room during the wait: it loses ${(c.wClay * 100).toFixed(1)}% instead of ${(c.wOpen * 100).toFixed(1)}%</div>` : ''}
+    <div class="fig grow" id="lc"></div>
+    <div style="margin-top:12px"><button class="btn" id="add" type="button">${p.clay && p.wait > 0 ? 'Add kit, logger and clay-room booking' : 'Add kit and logger to this shipment'}</button></div>
+    <p class="note">Dose rule: 2 kg per 18 t up to 21 days in transit, 1.5× to 28 days, 2× beyond; the sachets ride in the container and the truck. Loss curve calibrated to 15% → 9% on a 20.5-day load. Waiting loss: 2% a day in an ordinary warehouse, 1% in a clay room (business-model base case); a room holds 10 pallets of about 0.9 t.</p>`;
+  const xs = Array.from({ length: 65 }, (_, i) => i / 2);
+  lineChart('lc', $('#lc'), { x1: 32, y0: 0, y1: 30, yt: [0, 10, 20, 30], yu: '%', xt: [0, 7, 14, 21, 28], xf: v => v + ' d', title: 'Expected loss by days in transit', m: { l: 44, r: 74 }, aria: 'Expected loss rises with days in transit; the kit cuts it by 40 percent',
+    vl: [{ x: L.nd, label: 'before', dash: true, row: 1, tc: 'var(--mute)' }, { x: L.cd, label: 'today' }],
+    s: [{ pts: xs.map(d => [d, lossNoKit(d) * 100]), color: 'var(--red)', label: 'no kit' }, { pts: xs.map(d => [d, lossNoKit(d) * 60]), color: 'var(--leaf)', w: 3, label: 'with kit' }],
+    dots: [{ x: c.days, y: c.lw * 100, color: 'var(--red)' }, { x: c.days, y: c.lwith * 100, color: 'var(--leaf)' }] });
+  $('#add').addEventListener('click', () => {
+    const id = 'B-' + (S.nextId++);
+    const clay = p.clay && p.wait > 0;
+    S.ships.unshift({ id, prod: p.prod, lane: p.lane, load: p.load, day: 0, kit: true, fault: false, wait: p.wait, clay }); S.sel = id;
+    const got = clay ? S.rooms.filter(r => !r.batches.length && !r.hold).slice(0, c.rooms) : [];
+    got.forEach(r => { r.hold = id; }); if (got.length) S.room = got[0].id;
+    toast(`${id} added with ${c.kits} kit${many} and a logger.` + (clay ? (got.length ? ` ${got.map(r => r.id).join(' and ')} held for its ${p.wait}-day wait.` : ' No clay room is free yet: the AI will book one before it lands.') : '') + ' Follow it under Monitor.');
+  });
+}
+
+/* ---------- Monitor ---------- */
+function vMonitor() {
+  if (!S.ships.some(s => s.id === S.sel)) S.sel = S.ships[0].id;
+  const sh = S.ships.find(s => s.id === S.sel), L = lane(sh.lane);
+  V.innerHTML = `<div class="ships" id="ships"></div>
+  <section class="panel mt">
+    <div class="hd"><div><h2>${esc(sh.id)} · ${esc(prod(sh.prod).name)}, ${fmt(sh.load)} t</h2><p class="note" style="margin-top:4px">${esc(NODE[sh.lane])} → Doha via ${esc(L.cv.split('>').slice(1).map(x => NODE[x]).join(', '))}. Then: ${sh.clay && sh.wait ? `${fmt(sh.wait, sh.wait % 1 ? 1 : 0)} days in clay room${roomsFor(sh.id).length > 1 ? 's' : ''} ${esc(roomsFor(sh.id).join(' and ') || '(to be booked)')}, then the shelf. <a href="#store">See the rooms</a>` : 'straight to the shelf.'}</p></div><span id="mchip"></span></div>
+    <div class="kpis" id="mk"></div>
+    <div class="mon"><div><div class="fig" id="fc"></div><p class="legend" id="mleg"></p></div><div class="side"><div class="fig sm" id="ec"></div><div class="fig sm" id="tc"></div></div></div>
+    <div class="ctl"><div class="field"><label for="dy" id="dyl"></label><input id="dy" type="range" min="0" max="${L.cd}" step="0.25" value="${sh.day}"></div>
+      <label class="switch"><input type="checkbox" id="kt" ${sh.kit ? 'checked' : ''}>Reroot kit in the container</label>
+      <label class="switch"><input type="checkbox" id="ft" ${sh.fault ? 'checked' : ''}>Simulate a reefer fault (days 9–11)</label></div>
+    <div id="mal"></div>
+    <p class="note">Forecast: a temperature- and ethylene-driven shelf-life model (v0) with illustrative produce profiles. Round 2 trains it on our own storage-trial data.</p>
+  </section>`;
+  $('#dy').addEventListener('input', e => { sh.day = +e.target.value; monUpdate(sh); });
+  $('#kt').addEventListener('change', e => { sh.kit = e.target.checked; monUpdate(sh); });
+  $('#ft').addEventListener('change', e => { sh.fault = e.target.checked; monUpdate(sh); });
+  monUpdate(sh);
+}
+function monUpdate(sh) {
+  const I = shipInfo(sh), A = I.a, D = I.D, now = at(A, sh.day), B = simulate(sh, !sh.kit), spoilB = B.find(q => q.gone), arr = I.arr;
+  $('#ships').innerHTML = S.ships.map(s => { const i = s === sh ? I : shipInfo(s); return `<button type="button" class="ship" id="ship-${esc(s.id)}" data-s="${esc(s.id)}" aria-pressed="${s.id === sh.id}"><span class="t1"><span>${esc(s.id)} · ${esc(prod(s.prod).short)}</span><span class="chip ${i.st[0]}">${i.st[1]}</span></span><small>${esc(NODE[s.lane])} → Doha${s.clay && s.wait ? ' → clay room' : ''} · ${fmt(s.load)} t · day ${fmt(s.day, 0)} of ${i.D}</small><span class="bar"><i style="width:${(s.day / i.D * 100).toFixed(0)}%"></i></span></button>`; }).join('');
+  $('#ships').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { S.sel = b.dataset.s; render(); }));
+  $('#mchip').innerHTML = `<span class="chip ${I.st[0]}">${I.st[1]}</span>`;
+  $('#mk').innerHTML = [['Ethylene now', now.E.toFixed(1) + ' ppm'], ['Temperature now', now.T.toFixed(1) + ' °C'], ['Humidity now', Math.round(now.rh) + '%'], ['Shelf life left now', now.left.toFixed(1) + ' d'], ['Forecast on arrival', arr > 0 ? `${Math.max(0, arr - 1).toFixed(1)}–${(arr + 1).toFixed(1)} d` : 'spoils']].map(k => `<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+  $('#dyl').textContent = `Trip day ${fmt(sh.day, 1)} of ${D}`;
+  $('#mleg').innerHTML = `<span><i style="background:var(--leaf)"></i>${sh.kit ? 'With kit' : 'No kit'}: logged so far, then the AI forecast ±1 day</span><span><i style="background:var(--mute)"></i>${sh.kit ? 'Same load without a kit' : 'Same load with a kit'}${spoilB ? ': spoils on day ' + spoilB.t.toFixed(1) : ''}</span>`;
+  const msg = arr <= 0 ? 'Forecast: this batch spoils before it arrives. Line up buyers now, or reroute it.' : arr < 3 ? `Forecast: arrives with about ${arr.toFixed(1)} days of shelf life. Line up buyers before it lands.` : arr < 5 ? `Forecast: arrives with about ${arr.toFixed(1)} days left. Keep buyers on standby.` : `Forecast: arrives with about ${arr.toFixed(1)} days left. No action needed.`;
+  const rms = roomsFor(sh.id).join(' and ');
+  const msg2 = msg + (sh.clay && sh.wait ? (arr < 3 ? ` ${rms || 'A clay room'} will hold it cool and humid while buyers confirm.` : ` On arrival it waits ${fmt(sh.wait, sh.wait % 1 ? 1 : 0)} days in ${rms || 'a clay room'}.`) : '');
+  $('#mal').innerHTML = `<div class="alert ${I.st[0]}"><p>${esc(msg2)}</p>${I.st[0] === 'ok' ? '' : '<a class="btn" href="#rescue" id="go">Line up buyers</a>'}</div>`;
+  const go = $('#go'); if (go) go.addEventListener('click', () => { S.rescue = sh.id; S.alloc = null; S.sent = false; });
+  const yMax = Math.ceil(Math.max(prod(sh.prod).budget, 10) / 5) * 5, fut = A.filter(q => q.t >= sh.day - 1e-9), noK = sh.kit ? B : A, wK = sh.kit ? A : B;
+  lineChart('fc', $('#fc'), { x1: D, y0: 0, y1: yMax, yt: [0, 5, 10, 15, 20, 25, 30].filter(v => v <= yMax), xt: [0, 5, 10, 15, 20, 25, 30].filter(v => v <= D), xf: v => 'day ' + v, title: 'Shelf life left (days)', aria: 'Shelf life left over the trip, logged and forecast',
+    bands: [{ hi: fut.map(q => [q.t, q.left + 1]), lo: fut.map(q => [q.t, Math.max(0, q.left - 1)]), color: 'var(--leaf)' }],
+    hl: [{ y: 3, color: 'var(--red)', label: '3-day action line' }],
+    vl: [{ x: sh.day, label: `day ${fmt(sh.day, 1)}: ${now.left.toFixed(1)} days left` }],
+    s: [{ pts: B.map(q => [q.t, q.left]), color: 'var(--mute)', dash: '2 5', w: 2 }, { pts: A.filter(q => q.t <= sh.day + 1e-9).map(q => [q.t, q.left]), color: 'var(--leaf)', w: 3.5 }, { pts: fut.map(q => [q.t, q.left]), color: 'var(--leaf)', w: 3, dash: '7 5' }],
+    dots: [{ x: sh.day, y: now.left, color: 'var(--leaf)' }].concat(spoilB ? [{ x: spoilB.t, y: 0, color: 'var(--mute)', r: 4 }] : []) });
+  lineChart('ec', $('#ec'), { x1: D, y0: 0, y1: 12, yt: [0, 6, 12], title: 'Ethylene (ppm)', m: { b: 12, r: 64 }, aria: 'Ethylene with and without the kit',
+    vl: [{ x: sh.day }],
+    s: [{ pts: noK.map(q => [q.t, q.E]), color: 'var(--red)', label: 'no kit' }, { pts: wK.map(q => [q.t, q.E]), color: 'var(--leaf)', w: 3, label: 'with kit' }] });
+  lineChart('tc', $('#tc'), { x1: D, y0: 10, y1: 22, yt: [10, 16, 22], title: 'Temperature (°C)', m: { b: 12, r: 64 }, aria: 'Logged container temperature',
+    hl: [{ y: 13, color: 'var(--mute)', label: 'set 13°', at: 'margin' }],
+    vl: [{ x: sh.day }],
+    s: [{ pts: A.filter(q => q.t <= sh.day + 1e-9).map(q => [q.t, q.T]), color: 'var(--teal)', w: 2.5 }] });
+}
+
+/* ---------- Store (clay rooms) ---------- */
+function vStore() {
+  const cut = S.cut, now = air(0, cut), r = S.rooms.find(x => x.id === S.room) || S.rooms[0]; S.room = r.id;
+  const rt = x => roomT(now.t, now.rh) + x.off, avg = S.rooms.reduce((a, x) => a + rt(x), 0) / S.rooms.length;
+  const stored = S.rooms.reduce((a, x) => a + x.batches.reduce((b, q) => b + q.n, 0), 0), held = S.rooms.filter(x => x.hold).length;
+  const tank = cut ? TANK - WATER_DAY * CUT_H / 24 : 186, fans = cut ? 'off' : Math.round(clamp(30 + (now.t - 22) * 10, 20, 80)) + '%';
+  const low = S.rooms.flatMap(x => x.batches.map(q => batchLeft(q, x, cut).clay)).filter(v => v < 3).length;
+  const ship = id => S.ships.find(q => q.id === id), arrIn = id => { const q = ship(id); return q ? Math.max(0, lane(q.lane).cd - q.day) : 0; };
+  const cards = S.rooms.map(x => { const n = x.batches.reduce((b, q) => b + q.n, 0), worst = Math.min(99, ...x.batches.map(q => batchLeft(q, x, cut).clay)), st = !n ? ['ok', x.hold ? 'Held' : 'Free'] : worst < 3 ? (cut ? ['act', 'Act now'] : ['watch', 'Leaves soon']) : worst < 5 && cut ? ['watch', 'Watch'] : ['ok', 'On track'];
+    return `<button type="button" class="room" id="room-${x.id}" data-r="${x.id}" aria-pressed="${x.id === r.id}"><span class="t1"><span>${x.id}</span><span class="chip ${st[0]}">${st[1]}</span></span><small>${rt(x).toFixed(1)} °C · ${x.rh}% · ${n} of ${ROOM_CAP} pallets</small><span class="bar"><i class="${n ? '' : x.hold ? 'held' : ''}" style="width:${n ? n / ROOM_CAP * 100 : x.hold ? 100 : 0}%"></i></span><small>${x.hold && !n ? `Held for ${esc(x.hold)}, lands in ${arrIn(x.hold).toFixed(1)} d` : n ? x.batches.map(q => esc(q.b)).join(', ') : 'Free'}</small></button>`; }).join('');
+  const rows = r.batches.map(q => { const L = batchLeft(q, r, cut), st = status(L.clay); return `<tr><td>${esc(q.b)}</td><td>${esc(prod(q.prod).short)}</td><td class="n">${q.n}</td><td class="n">${q.inH} h</td><td class="n cl">${L.clay.toFixed(1)} d</td><td class="n">${L.open.toFixed(1)} d</td><td class="wrap">${cut && L.clay < 3 ? `<span class="chip act">Offered to buyers now</span>` : esc(q.next)}</td></tr>`; }).join('');
+  const log = (cut ? [['now', 'All rooms', `Power cut for ${CUT_H} h: AC and fans are off. The walls stay wet by gravity, with about ${(tank / WATER_DAY).toFixed(1)} days of water in each tank.`, 1], ['now', 'AI', `${low} batch${low === 1 ? '' : 'es'} fell under 3 days of shelf life left: offers sent to nearby buyers, food bank as the fallback.`, 1], ['now', 'CR-3, CR-4', 'Booking for B-14 kept: it lands after the forecast end of the cut.', 1]] : [])
+    .concat([['06:10', 'CR-1', 'B-03 tomatoes, 2.6 days left: put on tomorrow’s 06:00 run to the Al Sadd supermarket (first expired, first out).'], ['05:45', 'All rooms', 'Warehouse air 23.8 °C and rooms on target: fans down to 40%.'], ['03:20', 'CR-5', 'Tank topped up from the AC condensate line (+24 L); UV lamp on.'], ['Yesterday 22:05', 'CR-2', 'B-07 mangoes near their limit: matched to the juice processor, pickup today 16:00.'], ['Yesterday 18:30', 'CR-3, CR-4', `Held for B-14 (${Math.ceil(18 / PALLET_T)} pallets of bananas from Mundra) for its 2-day wait.`]]);
+  V.innerHTML = `<div class="kpis">
+      <div class="kpi"><small>Warehouse air, ${Math.round(now.rh)}% humidity</small><b>${now.t.toFixed(1)} °C</b></div>
+      <div class="kpi"><small>Clay rooms, 94% humidity</small><b style="color:var(--clay)">${avg.toFixed(1)} °C</b></div>
+      <div class="kpi"><small>Pallets stored</small><b>${stored} of ${S.rooms.length * ROOM_CAP}</b></div>
+      <div class="kpi"><small>Rooms held for arrivals</small><b>${held}</b></div>
+      <div class="kpi"><small>Ethylene in the rooms</small><b>0.3 ppm</b></div>
+      <div class="kpi"><small>${cut ? 'Water on gravity' : 'Water tanks'}</small><b>${cut ? (tank / WATER_DAY).toFixed(1) + ' days' : tank + ' L'}</b></div></div>
+  ${cut ? `<div class="alert act"><p>Power cut: the AC and fans are off and the warehouse is warming. The clay walls keep evaporating, so the rooms hold about ${(now.t - avg).toFixed(0)} °C below the air, and the AI has offered the ${low} most urgent batches to buyers.</p></div>` : ''}
+  <div class="grid g2 mt">
+  <section class="panel"><div class="hd"><h2>Partner warehouse A · ${S.rooms.length} clay rooms</h2><span class="chip ${cut ? 'act' : 'ok'}">Fans ${fans} · ${cut ? 'gravity feed' : 'water on'}</span></div>
+    <div class="rooms" id="rooms">${cards}</div>
+    <label class="switch mt"><input type="checkbox" id="cut" ${cut ? 'checked' : ''}>Simulate a power cut (AC off for ${CUT_H} hours)</label>
+    <p class="note">How it works: water from a 200 L roof tank seeps through two terracotta walls and a wet clay-pellet cavity. Evaporation keeps the room about 4 °C below the air-conditioned warehouse and above 90% humidity, with no refrigerant; a fan pushes the air inside through a coffee-carbon + KMnO₄ cartridge that strips ethylene. Leafy greens and berries go to cold rooms instead.</p>
+  </section>
+  <section class="panel"><div class="hd"><h2>${r.id} · ${r.batches.reduce((b, q) => b + q.n, 0)} of ${ROOM_CAP} pallets</h2><span class="tags"><span class="tag">${rt(r).toFixed(1)} °C</span><span class="tag">${r.rh}% humidity</span><span class="tag">tank ${Math.round(tank)} L</span></span></div>
+    <div class="fig" id="sc" style="min-height:250px"></div>
+    <p class="legend"><span><i style="background:var(--mute)"></i>Warehouse air</span><span><i style="background:var(--clay)"></i>Clay room ${r.id}</span></p>
+    ${r.batches.length ? `<div class="scroll mt"><table><thead><tr><th>Batch</th><th>Produce</th><th class="n">Pallets</th><th class="n">In room</th><th class="n">Days left</th><th class="n">In the open</th><th>Next</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="alert ${r.hold ? 'watch' : 'ok'}"><p>${r.hold ? `Held for ${esc(r.hold)}: it lands in ${arrIn(r.hold).toFixed(1)} days and waits here before the shelf.` : 'Free. The AI offers it to the next batch that has to wait.'}</p></div>`}
+    <p class="note">Days left: shelf-life model v0 at the room’s conditions, against the same batch waiting in the open warehouse with ethylene building up. Sample data.</p>
+  </section></div>
+  <section class="panel mt"><h2>What the AI did</h2><ul class="log">${log.map(l => `<li class="${l[3] ? 'new' : ''}"><time>${l[0]}</time><span><b>${l[1]}</b> · ${esc(l[2])}</span></li>`).join('')}</ul></section>`;
+  V.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.room = b.dataset.r; render(); }));
+  $('#cut').addEventListener('change', e => { S.cut = e.target.checked; render(); toast(S.cut ? 'Power cut: AC off. Watch the rooms hold below the warehouse air.' : 'Power back: AC on.'); });
+  const hs = Array.from({ length: 97 }, (_, i) => -48 + i / 2), A = hs.map(h => air(h, cut));
+  lineChart('sc', $('#sc'), { x0: -48, x1: 0, y0: 14, y1: 36, yt: [15, 20, 25, 30, 35], yu: '°', xt: [-48, -36, -24, -12, 0], xf: v => v === 0 ? 'now' : v + ' h', title: 'Temperature, last 48 hours (°C)', m: { l: 40, r: 104 },
+    aria: `Warehouse air and clay room ${r.id} over the last 48 hours${cut ? ', with a power cut' : ''}`,
+    vl: cut ? [{ x: -CUT_H, label: 'power cut', dash: true, tc: 'var(--red)', color: 'var(--red)' }] : [],
+    s: [{ pts: hs.map((h, i) => [h, A[i].t]), color: 'var(--mute)', w: 2, label: 'warehouse' }, { pts: hs.map((h, i) => [h, roomT(A[i].t, A[i].rh) + r.off]), color: 'var(--clay)', w: 3, label: 'clay room' }] });
+}
+
+/* ---------- Rescue ---------- */
+function vRescue() {
+  const sh = S.ships.find(s => s.id === S.rescue) || S.ships[0]; S.rescue = sh.id;
+  const I = shipInfo(sh), need = atRisk(sh), left = Math.max(0, I.arr), daysTo = Math.max(0, I.D - sh.day);
+  if (!S.alloc || S.alloc._id !== sh.id) { S.alloc = aiPlan(sh); S.alloc._id = sh.id; S.sent = false; }
+  const a = S.alloc, used = BUYERS.filter(b => a[b.id] > 0);
+  const placed = BUYERS.reduce((s, b) => s + (a[b.id] || 0), 0), value = BUYERS.reduce((s, b) => s + (a[b.id] || 0) * 1000 * b.offer, 0);
+  $('#topx').innerHTML = `<label class="pick" for="rb">Batch <select id="rb">${S.ships.map(s => `<option value="${esc(s.id)}" ${s.id === sh.id ? 'selected' : ''}>${esc(s.id)} · ${esc(prod(s.prod).short)} · ${shipInfo(s).st[1]}</option>`).join('')}</select></label>`;
+  $('#rb').addEventListener('change', e => { S.rescue = e.target.value; S.alloc = null; render(); });
+  const rows = BUYERS.map(b => { const ok = b.within <= left, q = a[b.id] || 0; return `<div class="buyer ${ok ? '' : 'off'}"><span class="ico" style="color:${b.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${b.ico}</svg></span><div><h3>${esc(b.type)} · ${esc(b.area)}</h3><small>${b.offer ? 'QAR ' + (b.offer * KIT.qar).toFixed(2) + '/kg offered' : 'Donation, no fee'} · takes up to ${b.cap} t · uses it ${b.within ? 'within ' + b.within + ' day' + (b.within > 1 ? 's' : '') : 'the same day'} · ${b.km} km</small>${ok ? '' : `<small style="color:var(--red)">Needs ${b.within} days; this batch has about ${left.toFixed(1)}</small>`}</div>
+    <div class="step"><button type="button" id="m-${b.id}" data-m="${b.id}" aria-label="Less to ${esc(b.type)}" ${ok ? '' : 'disabled'}>−</button><output>${q.toFixed(2)} t</output><button type="button" id="p-${b.id}" data-p="${b.id}" aria-label="More to ${esc(b.type)}" ${ok ? '' : 'disabled'}>+</button></div></div>`; }).join('');
+  V.innerHTML = `<div class="kpis">
+      <div class="kpi"><small>Arrives in</small><b>${daysTo.toFixed(1)} d</b></div>
+      <div class="kpi"><small>Shelf life on arrival</small><b>${left.toFixed(1)} d</b></div>
+      <div class="kpi"><small>At risk</small><b>${need.toFixed(2)} t</b></div>
+      <div class="kpi"><small>Value at risk</small><b>${money(need * 1000 * 1.2)}</b></div></div>
+  <div class="grid g2 mt">
+  <section class="panel"><h2>Plan for ${esc(sh.id)} · ${esc(prod(sh.prod).short)}, ${fmt(sh.load)} t</h2>
+    <div class="alloc" role="img" aria-label="Share of the at-risk tonnes placed with each buyer">${used.map(b => `<i style="width:${need ? (a[b.id] / need * 100).toFixed(1) : 0}%;background:${b.col}"></i>`).join('')}</div>
+    <div class="legend">${used.map(b => `<span><i style="background:${b.col}"></i>${esc(b.type)} ${a[b.id].toFixed(2)} t</span>`).join('') || '<span>Nothing placed yet</span>'}</div>
+    <div class="rows"><div class="r"><span>Placed</span><b>${placed.toFixed(2)} of ${need.toFixed(2)} t (${need ? Math.round(placed / need * 100) : 0}%)</b></div>
+    <div class="r"><span>Value recovered for the importer</span><b>${money(value)}</b></div>
+    <div class="r"><span>Reroot matching fee (10%; food banks free)</span><b>${money(value * .1)}</b></div>
+    <div class="r"><span>Food eaten instead of wasted</span><b>${fmt(placed * 1000)} kg</b></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="send" type="button">${S.sent ? 'Offers sent' : 'Send offers'}</button><button class="btn ghost" id="reai" type="button">Reset to AI plan</button></div>
+    ${S.sent ? `<div class="alert ok"><p>Offers sent to ${used.length} buyer${used.length === 1 ? '' : 's'}. They confirm in the app, and pickups are booked for the day it lands.</p></div>` : ''}
+    <p class="note">At risk is the part the regular sales channel cannot sell before it spoils. The AI offers it only to buyers who can use it within the days left, highest price first and nearest first on a tie; the rest goes to a food bank. The business case assumes only a third of at-risk produce is placed on average (about 0.5 t per monitored load).</p>
+  </section>
+  <section class="panel"><h2>Buyers who can use it in time</h2>${rows}</section></div>`;
+  const stepQ = (id, d) => { const b = BUYERS.find(x => x.id === id), cur = a[id] || 0, others = placed - cur; a[id] = Math.round(clamp(cur + d, 0, Math.min(b.cap, need - others)) * 100) / 100; S.sent = false; render(); };
+  V.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => stepQ(b.dataset.p, .05)));
+  V.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => stepQ(b.dataset.m, -.05)));
+  $('#reai').addEventListener('click', () => { S.alloc = null; render(); });
+  $('#send').addEventListener('click', () => { S.sent = true; render(); toast('Offers sent. Buyers have 2 hours to confirm.'); });
+}
+
+/* ---------- Cafés ---------- */
+function vCafes() {
+  const R = route(), wk = 2.6, kits = Math.round(wk * 1000 / KIT.groundsKg), idx = new Map(R.order.map((c, i) => [c.id, i + 1]));
+  const pts = S.cafes.concat([PLANT]), lat0 = Math.min(...pts.map(q => q.lat)) - .02, lat1 = Math.max(...pts.map(q => q.lat)) + .02, lon0 = Math.min(...pts.map(q => q.lon)) - .03, lon1 = Math.max(...pts.map(q => q.lon)) + .03;
+  V.innerHTML = `<div class="kpis"><div class="kpi"><small>Partner cafés</small><b>40</b></div><div class="kpi"><small>Grounds this week</small><b>${wk} t</b></div><div class="kpi"><small>Kits that makes</small><b>${kits}</b></div><div class="kpi"><small>Fruit those kits save</small><b>${fmt(kits * KIT.savesT)} t</b></div></div>
+  <div class="grid g2 mt">
+  <section class="panel"><h2>Bins due today</h2><p class="note" style="margin:0 0 6px">Tick a café to add it to this round. Bins hold ${BIN} kg; we collect at 60% full, about every 1–2 days.</p>${S.cafes.map(c => `<label class="cafe"><input type="checkbox" id="cafe-${c.id}" data-c="${c.id}" ${c.pick ? 'checked' : ''}><span><b>${esc(c.name)}</b> · ${esc(c.area)}<span class="bar" style="margin-top:6px"><i style="width:${c.fill}%;background:${c.fill >= 80 ? 'var(--amber)' : 'var(--coffee)'}"></i></span></span><span class="kg">${c.fill}% · ${(c.fill / 100 * BIN).toFixed(1)} kg</span></label>`).join('')}</section>
+  <section class="panel"><div class="hd"><h2>Round A</h2><span class="chip ok">${R.order.length} stops · ${R.km.toFixed(0)} km · ${Math.floor(R.min / 60)} h ${String(Math.round(R.min % 60)).padStart(2, '0')} min · ${R.kg.toFixed(0)} kg</span></div>
+    <div class="fig map" id="map" style="min-height:380px" aria-label="Schematic map of the pickup round"></div>
+    <ol class="order">${R.order.map(c => `<li>${esc(c.name)} · ${esc(c.area)}</li>`).join('') || '<li>No cafés ticked</li>'}</ol>
+    <p class="note">Schematic, not to scale. Stops ordered by a nearest-neighbour heuristic from the plant and back; road distance taken as 1.3× straight-line. Round 2 swaps in a full route solver with time windows. Round B covers the south and Lusail; 40 partner cafés × ~9 kg a day ≈ 2.6 t a week.</p></section></div>`;
+  V.querySelectorAll('[data-c]').forEach(b => b.addEventListener('change', () => { S.cafes[+b.dataset.c].pick = b.checked; render(); }));
+  const mp = $('#map');
+  observe('map', mp, () => {
+    const W = mp.clientWidth, H = mp.clientHeight; if (!W) return;
+    const pad = 30, x = lon => pad + (W - 2 * pad) * (lon - lon0) / (lon1 - lon0), y = lat => H - pad - (H - 2 * pad) * (lat - lat0) / (lat1 - lat0);
+    const seq = [PLANT].concat(R.order, R.order.length ? [PLANT] : []);
+    mp.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pickup round from the plant"><rect width="${W}" height="${H}" rx="14" fill="var(--panel2)"/>
+      <path d="${seq.map((q, i) => (i ? 'L' : 'M') + x(q.lon).toFixed(1) + ' ' + y(q.lat).toFixed(1)).join('')}" fill="none" stroke="var(--leaf)" stroke-width="3" stroke-linejoin="round"/>
+      ${S.cafes.filter(c => !c.pick).map(c => `<circle cx="${x(c.lon)}" cy="${y(c.lat)}" r="6" fill="var(--panel)" stroke="var(--coffee)" stroke-width="2"/>`).join('')}
+      ${R.order.map(c => `<circle cx="${x(c.lon)}" cy="${y(c.lat)}" r="12" fill="var(--coffee)" stroke="var(--panel2)" stroke-width="2"/><text x="${x(c.lon)}" y="${y(c.lat) + 4.5}" text-anchor="middle" style="fill:var(--panel);stroke:none;font-weight:700">${idx.get(c.id)}</text>`).join('')}
+      <rect x="${x(PLANT.lon) - 10}" y="${y(PLANT.lat) - 10}" width="20" height="20" rx="4" fill="#0B1626" stroke="#A3E635" stroke-width="2"/>
+      <text x="${x(PLANT.lon)}" y="${y(PLANT.lat) + 30}" text-anchor="middle" style="fill:var(--ink);font-weight:700">Plant</text></svg>`;
+  });
+}
+
+/* ---------- Plant ---------- */
+function vPlant() {
+  const flow = [['Used grounds in (57% water)', 1000, '1,000 kg'], ['Dried solids', 430, '430 kg'], ['Char after carbonising (28%)', 120, '120 kg'], ['Activated carbon after steam (55%)', 66, '66 kg'], ['Kits: 1.8 kg carbon + 0.2 kg KMnO₄ each', 66, '≈ 37 kits']];
+  const stations = [['Receiving', '410 kg in, 46 bins', 0], ['Dryer', 'moisture 57% → 8%', 0], ['Kiln + activation', '850 °C, steam on', 1], ['Impregnation', 'KMnO₄ 10% by weight', 0], ['Packing', '15 kits today', 1], ['QC lab', 'iodine 880 mg/g · pass', 0]];
+  const orders = [['O-311', 'Importer · bananas from India', '40 kits', 'Mon', 'Packing'], ['O-312', 'Supermarket chain · 6 cold rooms', '6 monthly packs', 'Tue', 'Ready'], ['O-313', 'Importer · mixed produce by truck', '25 kits', 'Wed', 'Queued'], ['O-314', 'Exporter · dates to Europe', '10 kits', 'Thu', 'Queued']];
+  V.innerHTML = `<div class="kpis"><div class="kpi"><small>Grounds received</small><b>410 kg</b></div><div class="kpi"><small>Activated carbon</small><b>27 kg</b></div><div class="kpi"><small>Kits packed</small><b>15</b></div><div class="kpi"><small>Kits in stock</small><b>412</b></div><div class="kpi"><small>Line utilisation</small><b>41%</b></div></div>
+  <div class="grid g2 mt">
+  <section class="panel"><h2>Mass balance per tonne of grounds</h2><div class="flow">${flow.map((f, i) => `<div class="fl"><span>${esc(f[0])}</span><span class="bar"><i style="width:${Math.max(3, f[1] / 10)}%;${i === 4 ? 'background:var(--leaf)' : ''}"></i></span><b>${f[2]}</b></div>`).join('')}</div>
+    <p class="note">From the business model: 1 t of wet grounds gives 66 kg of activated carbon, enough for about 37 kits. Kiln off-gas goes to a thermal oxidiser, and its heat dries the next batch. Year 1 runs the 1 t/day line at about 41%.</p></section>
+  <section class="panel"><h2>Line status</h2><div class="line">${stations.map(s => `<div class="st"><b><span class="dot ${s[2] ? 'run' : ''}"></span>${esc(s[0])}</b><small>${esc(s[1])}</small></div>`).join('')}</div>
+    <h2 style="margin-top:16px">Orders</h2><div class="scroll"><table><thead><tr><th>Order</th><th>Customer</th><th class="n">Quantity</th><th>Due</th><th>Status</th></tr></thead><tbody>${orders.map(o => `<tr><td>${o[0]}</td><td>${esc(o[1])}</td><td class="n">${o[2]}</td><td>${o[3]}</td><td>${o[4]}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">Safety: KMnO₄ is an oxidiser, stored apart from carbon and fuel; dust extraction runs on sieving and packing. Used sachets come back for safe disposal.</p></section></div>`;
+}
+
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+render();
+}
+</script>
+</body>
+</html>
